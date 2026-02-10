@@ -4,6 +4,7 @@ import ProblemSolution from './ProblemSolution'
 import Features from './Features'
 import Founder from './Founder'
 import FAQs from './FAQs'
+import Footer from './Footer'
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
         <Founder />
         <FAQs />
       </main>
+      <Footer />
     </div>
   )
 }
