@@ -1,0 +1,170 @@
+{
+  "project": "shadowingWebApp Landing Page",
+  "branchName": "ralph/shadowing-landing-page",
+  "description": "Pre-launch waitlist landing page for shadowingWebApp — a tool for language learners to practice by shadowing YouTube video segments. Minimalist, warm design using the Olive Garden Feast color palette, inspired by Rankd UI.",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Set up project scaffolding with Vite, React, and Tailwind",
+      "description": "As a developer, I need a React project with Vite and Tailwind CSS configured with the Olive Garden Feast color palette so all subsequent UI work uses consistent tooling and design tokens.",
+      "acceptanceCriteria": [
+        "React project initialized with Vite and TypeScript template",
+        "Tailwind CSS v4 installed and configured",
+        "Custom colors defined in Tailwind config: olive-leaf (#606c38), black-forest (#283618), cornsilk (#fefae0), light-caramel (#dda15e), copper (#bc6c25)",
+        "Inter font imported from Google Fonts and set as default sans-serif",
+        "A clean App.tsx renders a 'Hello World' on Cornsilk background without errors",
+        "Typecheck passes (tsc --noEmit)"
+      ],
+      "priority": 1,
+      "passes": false,
+      "notes": "This must be completed first — all other stories depend on this scaffolding."
+    },
+    {
+      "id": "US-002",
+      "title": "Build the sticky navbar with brand name and section links",
+      "description": "As a visitor, I want a clean top navigation bar so I can see the brand name and navigate to page sections.",
+      "acceptanceCriteria": [
+        "Navbar component created and rendered at top of App.tsx",
+        "Navbar is sticky (fixed to top on scroll) with Cornsilk (#fefae0) background and subtle bottom border",
+        "Brand name 'shadowingWebApp' displayed on the left in Black Forest (#283618) font color",
+        "Navigation links on the right: 'Features', 'How it Works', 'FAQ'",
+        "Links use anchor hrefs (#features, #how-it-works, #faq) with smooth scroll behavior",
+        "Responsive: on mobile (< 768px) links collapse behind a hamburger menu button that toggles visibility",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 2,
+      "passes": false,
+      "notes": "Use scroll-behavior: smooth on html element. Hamburger can be a simple toggle — no animation library needed."
+    },
+    {
+      "id": "US-003",
+      "title": "Build the hero section with headline and subtitle",
+      "description": "As a visitor, I want to immediately understand what shadowingWebApp does when I land on the page.",
+      "acceptanceCriteria": [
+        "Hero section component created below the navbar with generous vertical padding (py-24 or similar)",
+        "Large bold headline centered: 'Master any language by shadowing real videos' — the phrase 'shadowing real videos' rendered in Copper (#bc6c25) color",
+        "Subtitle below headline in muted Olive Leaf (#606c38) tone: 'Record yourself mimicking YouTube videos and compare side-by-side. The language learning tool built for visual learners.'",
+        "Layout is centered single-column with max-width constraint, matching Rankd inspiration",
+        "Background is Cornsilk (#fefae0)",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 3,
+      "passes": false,
+      "notes": "Keep the hero text-focused for now. The email form is added in the next story."
+    },
+    {
+      "id": "US-004",
+      "title": "Add waitlist email signup form to hero section",
+      "description": "As a visitor, I want to enter my email to join the waitlist so I can be notified when the app launches.",
+      "acceptanceCriteria": [
+        "Email input field added below hero subtitle with placeholder 'you@example.com'",
+        "Input and button displayed inline (side by side) on desktop, stacked on mobile",
+        "'Join waitlist' CTA button in Copper (#bc6c25) with white text, rounded corners",
+        "Basic email validation: shows inline error message if email format is invalid on submit",
+        "On valid submission, email is saved to localStorage (key: 'waitlist_emails', stored as JSON array)",
+        "Success confirmation message shown after signup (e.g., 'You're on the list!' in Olive Leaf color)",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 4,
+      "passes": false,
+      "notes": "Use a simple regex for email validation. localStorage is temporary — backend integration comes later."
+    },
+    {
+      "id": "US-005",
+      "title": "Build the features section with four feature cards",
+      "description": "As a visitor, I want to see the key features of the app so I understand exactly what it offers.",
+      "acceptanceCriteria": [
+        "Features section with id='features' for anchor navigation",
+        "Section heading 'Features' in Black Forest (#283618), centered",
+        "Four feature cards in a 2x2 grid on desktop, single column on mobile",
+        "Card 1: 'Paste any YouTube link' — paste a URL and the app loads the video",
+        "Card 2: 'Select a 1-minute segment' — choose the exact portion to practice",
+        "Card 3: 'Record yourself shadowing' — the app records you as you mimic the segment",
+        "Card 4: 'Side-by-side comparison' — see your recording next to the original",
+        "Each card has an SVG icon or emoji, a bold title, and a short description paragraph",
+        "Cards use Cornsilk (#fefae0) background with subtle shadow or border, rounded corners",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 5,
+      "passes": false,
+      "notes": "Use simple SVG icons or emoji for now. Keep card descriptions to 1-2 sentences."
+    },
+    {
+      "id": "US-006",
+      "title": "Build the 'How it Works' step-by-step section",
+      "description": "As a visitor, I want a visual walkthrough of the workflow so I can quickly grasp how the app works.",
+      "acceptanceCriteria": [
+        "Section with id='how-it-works' for anchor navigation",
+        "Section heading 'How it Works' in Black Forest (#283618), centered",
+        "Four numbered steps displayed horizontally on desktop, vertically on mobile",
+        "Step 1: 'Paste a YouTube link', Step 2: 'Select a 1-minute segment', Step 3: 'Record yourself', Step 4: 'Compare side-by-side'",
+        "Each step has a circular number badge in Copper (#bc6c25) with white text, a title, and brief description",
+        "Steps are visually connected by a horizontal line or dashed connector on desktop",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 6,
+      "passes": false,
+      "notes": "The connector line can be a simple CSS border or SVG line between step circles."
+    },
+    {
+      "id": "US-007",
+      "title": "Build the FAQ accordion section",
+      "description": "As a visitor, I want answers to common questions so I can decide if this app is right for me.",
+      "acceptanceCriteria": [
+        "Section with id='faq' for anchor navigation",
+        "Section heading 'FAQ' in Black Forest (#283618), centered",
+        "At least 5 accordion items: 'What is shadowingWebApp?', 'Who is this for?', 'How does shadowing help with language learning?', 'What kinds of YouTube videos work best?', 'Is it free? / When does it launch?'",
+        "Each item has a clickable question that expands/collapses the answer",
+        "Only one item open at a time (opening one closes the previously open one)",
+        "All items collapsed by default",
+        "Text in Black Forest (#283618), section background in Cornsilk (#fefae0)",
+        "Expand/collapse toggle indicator (+ / - or chevron) on the right side of each question",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 7,
+      "passes": false,
+      "notes": "Use React state to track which item is open. No animation library needed — CSS transition on max-height is sufficient."
+    },
+    {
+      "id": "US-008",
+      "title": "Build the footer",
+      "description": "As a visitor, I want a simple footer with brand info at the bottom of the page.",
+      "acceptanceCriteria": [
+        "Footer component rendered at the bottom of the page",
+        "Background in Black Forest (#283618), text in Cornsilk (#fefae0)",
+        "Displays brand name 'shadowingWebApp' and copyright '© 2026'",
+        "Centered layout with vertical padding",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 8,
+      "passes": false,
+      "notes": "Keep it minimal. Social links and contact info can be added later."
+    },
+    {
+      "id": "US-009",
+      "title": "Final responsive polish and smooth scroll behavior",
+      "description": "As a visitor on any device, I want the entire landing page to look polished and function correctly across all screen sizes.",
+      "acceptanceCriteria": [
+        "No horizontal scrolling on any viewport from 320px to 1440px+",
+        "Hero text sizes down appropriately on mobile (text-3xl vs text-6xl on desktop)",
+        "Feature cards stack to single column below 768px",
+        "How it Works steps stack vertically below 768px with vertical connector line",
+        "FAQ accordion is touch-friendly with adequate tap targets (min 44px)",
+        "Smooth scroll behavior works for all nav links (html { scroll-behavior: smooth })",
+        "Page has consistent spacing rhythm between sections",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 9,
+      "passes": false,
+      "notes": "This is the final polish pass. Each component should already be mostly responsive from individual stories — this story catches anything missed."
+    }
+  ]
+}
