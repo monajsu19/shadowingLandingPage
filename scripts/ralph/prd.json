@@ -111,8 +111,8 @@
         "Verify in browser using dev-browser skill"
       ],
       "priority": 6,
-      "passes": false,
-      "notes": "Placeholder visuals can be rounded rectangles with a label inside. Each feature is a full-width row, not a small card."
+      "passes": true,
+      "notes": "Completed. Four feature rows with alternating text/visual layout. Each row has bold title in Black Forest, description in Olive Leaf, and rounded placeholder visual with Light Caramel styling. Stacks vertically on mobile."
     },
     {
       "id": "US-007",

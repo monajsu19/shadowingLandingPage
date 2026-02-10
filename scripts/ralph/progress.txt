@@ -11,6 +11,9 @@
 - Hero listens for `open-waitlist` custom event via useEffect to reveal email input
 - Email waitlist stored in localStorage under key `waitlist_emails` as JSON array
 - Responsive hero headline pattern: `text-4xl md:text-5xl lg:text-6xl font-bold leading-tight`
+- Features section uses alternating layout: odd rows text-left/visual-right, even rows reversed via `md:flex-row-reverse`
+- Feature data stored in a const array at module level for clean rendering via .map()
+- Placeholder visuals use `aspect-video rounded-2xl bg-light-caramel/20 border-2 border-light-caramel/40`
 
 # Ralph Progress Log
 Started: Mon Feb  9 20:38:21 EST 2026
@@ -113,4 +116,25 @@ Started: Mon Feb  9 20:38:21 EST 2026
   - Simple SVG inline elements work well for decorative dividers — no need for external assets
   - `currentColor` in SVG stroke/fill lets it inherit Tailwind text color classes
   - Sections between Hero and Features should use slightly less padding (py-20 vs py-24) for visual hierarchy
+---
+
+## 2026-02-09 - US-006
+- Created Features component with `id="features"` for anchor navigation
+- Four feature rows, each as a full-width block (not a card grid)
+- Feature 1: "Paste any YouTube link" — text left, visual right
+- Feature 2: "Select a 1-minute segment" — text right, visual left (alternating)
+- Feature 3: "Record yourself shadowing" — text left, visual right
+- Feature 4: "Side-by-side comparison" — text right, visual left
+- Each feature has bold title in Black Forest, description in Olive Leaf, and styled placeholder visual
+- Placeholder visuals: rounded rectangles with Light Caramel tint and labeled text
+- Alternating layout uses conditional `md:flex-row-reverse` class on even-indexed rows
+- Stacks vertically on mobile via `flex-col md:flex-row`
+- Integrated into App.tsx after ProblemSolution component
+- Typecheck (tsc --noEmit) and build (vite build) pass
+- Files changed: src/Features.tsx (new), src/App.tsx
+- **Learnings for future iterations:**
+  - Feature data as a const array at module level keeps component clean — just map over it
+  - `aspect-video` gives a nice 16:9 ratio for placeholder visuals
+  - `bg-light-caramel/20` (opacity modifier) creates subtle tinted backgrounds without a new color
+  - Alternating layout pattern: `index % 2 !== 0 ? 'md:flex-row-reverse' : ''` on flex container
 ---
