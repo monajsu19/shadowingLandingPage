@@ -168,8 +168,8 @@
         "Verify in browser using dev-browser skill"
       ],
       "priority": 9,
-      "passes": false,
-      "notes": "Use a 3-column grid on desktop, single column on mobile."
+      "passes": true,
+      "notes": "Completed. 3-column grid footer (Product, Legal, Connect) on desktop, stacked on mobile. Background Black Forest, text Cornsilk, links hover to Light Caramel. Copyright line at bottom with subtle top border."
     },
     {
       "id": "US-010",

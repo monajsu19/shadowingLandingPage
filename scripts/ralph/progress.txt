@@ -178,3 +178,23 @@ Started: Mon Feb  9 20:38:21 EST 2026
   - Button elements for accordion triggers ensure keyboard accessibility (focusable, Enter/Space to toggle)
   - `pr-4` on question text prevents overlap with the chevron icon
 ---
+
+## 2026-02-09 - US-009
+- Created Footer component with 3-column grid layout (Product, Legal, Connect)
+- Product column: anchor links to #features and #faqs
+- Legal column: Terms of Service and Privacy Policy (placeholder # hrefs)
+- Connect column: Twitter/X and Email (placeholder # hrefs)
+- Background Black Forest (#283618), text Cornsilk (#fefae0)
+- Links use cornsilk/70 opacity with hover:text-light-caramel transition
+- Copyright line at bottom with subtle border-t separator in cornsilk/20
+- Responsive: 3-column grid on desktop (md:grid-cols-3), single column on mobile
+- Extracted reusable FooterColumn component for DRY rendering
+- Footer placed outside `<main>` in App.tsx (semantic HTML: footer is not main content)
+- Typecheck (tsc --noEmit) and build (vite build) pass
+- Files changed: src/Footer.tsx (new), src/App.tsx
+- **Learnings for future iterations:**
+  - Footer goes outside `<main>` tag for proper HTML semantics
+  - `cornsilk/70` opacity modifier gives good muted text on dark backgrounds
+  - Extracting a FooterColumn helper component keeps footer code clean and DRY
+  - `border-cornsilk/20` creates a subtle divider line on dark backgrounds
+---
