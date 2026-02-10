@@ -14,6 +14,8 @@
 - Features section uses alternating layout: odd rows text-left/visual-right, even rows reversed via `md:flex-row-reverse`
 - Feature data stored in a const array at module level for clean rendering via .map()
 - Placeholder visuals use `aspect-video rounded-2xl bg-light-caramel/20 border-2 border-light-caramel/40`
+- FAQ accordion uses CSS `grid-rows-[1fr]`/`grid-rows-[0fr]` transition for smooth expand/collapse (avoids max-height hack)
+- FAQ data stored in const array at module level, same pattern as features
 
 # Ralph Progress Log
 Started: Mon Feb  9 20:38:21 EST 2026
@@ -154,4 +156,25 @@ Started: Mon Feb  9 20:38:21 EST 2026
   - Avatar placeholder pattern: `w-24 h-24 rounded-full bg-light-caramel/30 border-2 border-light-caramel/50` with centered initial letter
   - Paragraph text uses `text-left md:text-center` for mobile readability while keeping desktop centered
   - Founder section uses placeholder content — user should replace name, initial, and story text
+---
+
+## 2026-02-09 - US-008
+- Created FAQs component with `id="faqs"` for anchor navigation from navbar
+- Section heading "FAQs" centered in Black Forest, bold
+- 6 accordion items: What is shadowingWebApp?, Who is this for?, How does the recording work?, What kinds of YouTube videos work best?, Is it free?, When does it launch?
+- Single-open behavior: `useState<number | null>(null)` tracks which item is open, clicking an open item closes it
+- All items collapsed by default (initial state is null)
+- Chevron SVG indicator on right side of each question, rotates 180deg when open via `rotate-180` with `transition-transform duration-300`
+- Smooth expand/collapse via CSS grid transition: `grid-rows-[1fr]` when open, `grid-rows-[0fr]` when closed, with `transition-all duration-300`
+- Questions are full-width buttons with hover effect (`hover:bg-light-caramel/10`)
+- Answers in Olive Leaf color with relaxed line height
+- Each item has subtle border in `border-light-caramel/40` with `rounded-xl`
+- Integrated into App.tsx after Founder component
+- Typecheck (tsc --noEmit) and build (vite build) pass
+- Files changed: src/FAQs.tsx (new), src/App.tsx
+- **Learnings for future iterations:**
+  - CSS grid-rows transition (`grid-rows-[1fr]`/`grid-rows-[0fr]`) is cleaner than max-height for accordion animation — no need to guess max-height values
+  - `shrink-0` on the chevron SVG prevents it from being squished by long question text in flex layout
+  - Button elements for accordion triggers ensure keyboard accessibility (focusable, Enter/Space to toggle)
+  - `pr-4` on question text prevents overlap with the chevron icon
 ---

@@ -3,6 +3,7 @@ import Hero from './Hero'
 import ProblemSolution from './ProblemSolution'
 import Features from './Features'
 import Founder from './Founder'
+import FAQs from './FAQs'
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
         <ProblemSolution />
         <Features />
         <Founder />
+        <FAQs />
       </main>
     </div>
   )

@@ -149,8 +149,8 @@
         "Verify in browser using dev-browser skill"
       ],
       "priority": 8,
-      "passes": false,
-      "notes": "Use React state to track open item index. CSS transition on max-height for smooth expand/collapse."
+      "passes": true,
+      "notes": "Completed. Six FAQ accordion items with single-open behavior using useState. Chevron rotates on open. Smooth expand/collapse via CSS grid-rows transition. All items collapsed by default."
     },
     {
       "id": "US-009",
