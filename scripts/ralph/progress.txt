@@ -8,6 +8,8 @@
 - Fixed navbar uses `fixed top-0 left-0 right-0 z-50` — add `pt-16` to main content to offset
 - Components are in `src/` as individual .tsx files (e.g., `src/Navbar.tsx`)
 - Navbar CTA links to `#waitlist` — hero email capture (US-004) should use this as its anchor id
+- Hero CTA area has `id="waitlist"` — US-004 should keep this anchor when adding email capture
+- Responsive hero headline pattern: `text-4xl md:text-5xl lg:text-6xl font-bold leading-tight`
 
 # Ralph Progress Log
 Started: Mon Feb  9 20:38:21 EST 2026
@@ -56,4 +58,22 @@ Started: Mon Feb  9 20:38:21 EST 2026
   - Keep CTA separate from navLinks array for distinct styling (button vs text link)
   - `rounded-full` gives pill-shaped buttons which works well for CTAs
   - Mobile CTA should use `block text-center` to fill width and look tappable
+---
+
+## 2026-02-09 - US-003
+- Created Hero section component with centered single-column layout
+- Large bold headline "Stop practicing alone in silence" with accent phrase "in silence" in Copper
+- Subtitle in Olive Leaf describing value for general skill learners (dance, language, fitness, music)
+- Primary CTA: "Join Waitlist" button in Copper with white text, rounded-full pill shape
+- Secondary link: "Become an early supporter" with subtle underline styling
+- `id="waitlist"` placed on CTA container to serve as anchor for navbar link
+- Generous vertical padding (py-24), max-w-3xl constraint, Cornsilk background
+- Replaced "Hello World" placeholder in App.tsx with Hero component
+- Typecheck (tsc --noEmit) and build (vite build) pass
+- Files changed: src/Hero.tsx (new), src/App.tsx
+- **Learnings for future iterations:**
+  - Hero CTA area uses `id="waitlist"` to match navbar's `#waitlist` href — US-004 email capture should preserve this anchor
+  - Use responsive text sizing: `text-4xl md:text-5xl lg:text-6xl` for hero headlines
+  - `leading-tight` on large headings prevents excessive line height
+  - `underline underline-offset-4` gives a clean subtle link style for secondary CTAs
 ---
