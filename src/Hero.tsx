@@ -35,7 +35,7 @@ function Hero() {
   }
 
   return (
-    <section className="bg-cornsilk py-24 px-4">
+    <section className="bg-cornsilk py-16 sm:py-24 px-4">
       <div className="max-w-3xl mx-auto text-center">
         <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-black-forest leading-tight">
           Stop practicing alone{' '}
@@ -77,7 +77,7 @@ function Hero() {
               onSubmit={handleSubmit}
               className="flex flex-col items-center gap-3 w-full max-w-md"
             >
-              <div className="flex w-full gap-2">
+              <div className="flex flex-col sm:flex-row w-full gap-2">
                 <input
                   type="email"
                   value={email}
@@ -86,11 +86,11 @@ function Hero() {
                     if (error) setError('')
                   }}
                   placeholder="you@example.com"
-                  className="flex-1 px-4 py-3 rounded-full border border-black-forest/20 bg-white text-black-forest placeholder:text-olive-leaf/50 focus:outline-none focus:border-copper"
+                  className="flex-1 min-w-0 px-4 py-3 rounded-full border border-black-forest/20 bg-white text-black-forest placeholder:text-olive-leaf/50 focus:outline-none focus:border-copper"
                 />
                 <button
                   type="submit"
-                  className="bg-copper text-white font-semibold px-6 py-3 rounded-full hover:bg-copper/90 transition-colors cursor-pointer"
+                  className="bg-copper text-white font-semibold px-6 py-3 rounded-full hover:bg-copper/90 transition-colors cursor-pointer whitespace-nowrap"
                 >
                   Submit
                 </button>

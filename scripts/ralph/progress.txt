@@ -16,6 +16,11 @@
 - Placeholder visuals use `aspect-video rounded-2xl bg-light-caramel/20 border-2 border-light-caramel/40`
 - FAQ accordion uses CSS `grid-rows-[1fr]`/`grid-rows-[0fr]` transition for smooth expand/collapse (avoids max-height hack)
 - FAQ data stored in const array at module level, same pattern as features
+- Root container uses `overflow-x-hidden` to prevent horizontal scroll on all viewports
+- Anchor elements use `scroll-margin-top: 4rem` (in index.css) to offset the fixed navbar
+- Touch targets: all interactive elements on mobile use `min-h-[44px]` for accessibility
+- Section padding pattern: `py-14 sm:py-20` for body sections, `py-16 sm:py-24` for hero
+- Form layout pattern: `flex-col sm:flex-row` to stack on mobile, inline on desktop
 
 # Ralph Progress Log
 Started: Mon Feb  9 20:38:21 EST 2026
@@ -197,4 +202,25 @@ Started: Mon Feb  9 20:38:21 EST 2026
   - `cornsilk/70` opacity modifier gives good muted text on dark backgrounds
   - Extracting a FooterColumn helper component keeps footer code clean and DRY
   - `border-cornsilk/20` creates a subtle divider line on dark backgrounds
+---
+
+## 2026-02-09 - US-010
+- Responsive design polish and final cleanup across all components
+- Added `overflow-x-hidden` on root container to prevent horizontal scrolling on any viewport
+- Hero email form: changed to `flex-col sm:flex-row` so input and button stack vertically on mobile (<640px), added `min-w-0` on input to prevent flex overflow
+- Section padding made responsive: `py-14 sm:py-20` (body sections), `py-16 sm:py-24` (hero), `py-12 sm:py-16` (footer) — tighter on mobile, breathing room on desktop
+- FAQ accordion buttons: added `min-h-[44px]` for touch-friendly targets, responsive padding `px-4 sm:px-6`
+- Navbar hamburger button: increased to `w-11 h-11` (44px) for adequate mobile touch target
+- Mobile menu links: added `min-h-[44px]` and increased CTA padding to `py-3`
+- Added `scroll-margin-top: 4rem` on all `[id]` elements to offset fixed navbar on anchor scroll
+- Features section spacing: `space-y-12 md:space-y-16` for tighter mobile rhythm
+- Footer padding responsive: `px-4 sm:px-6`
+- Typecheck (tsc --noEmit) and build (vite build) pass
+- Files changed: src/App.tsx, src/Hero.tsx, src/ProblemSolution.tsx, src/Features.tsx, src/Founder.tsx, src/FAQs.tsx, src/Footer.tsx, src/Navbar.tsx, src/index.css
+- **Learnings for future iterations:**
+  - `overflow-x-hidden` on root container is essential to prevent any rogue element from causing horizontal scroll
+  - `min-w-0` on flex children prevents them from overflowing their container (especially inputs)
+  - `scroll-margin-top` CSS property is the modern way to offset anchor scroll for fixed headers — better than padding hacks
+  - `min-h-[44px]` ensures Apple's recommended minimum touch target size (44x44px)
+  - Use `sm:` breakpoint (640px) for form layout changes, `md:` (768px) for major layout shifts
 ---

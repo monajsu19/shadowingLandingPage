@@ -35,7 +35,7 @@ function Navbar() {
 
         {/* Hamburger button */}
         <button
-          className="md:hidden flex flex-col justify-center items-center w-10 h-10 gap-1.5"
+          className="md:hidden flex flex-col justify-center items-center w-11 h-11 gap-1.5"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
           aria-expanded={menuOpen}
@@ -59,7 +59,7 @@ function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="block py-3 text-black-forest hover:text-copper font-medium transition-colors"
+              className="block py-3 min-h-[44px] flex items-center text-black-forest hover:text-copper font-medium transition-colors"
               onClick={() => setMenuOpen(false)}
             >
               {link.label}
@@ -67,7 +67,7 @@ function Navbar() {
           ))}
           <a
             href="#waitlist"
-            className="block mt-2 text-center bg-copper text-white font-medium px-5 py-2 rounded-full hover:bg-copper/90 transition-colors"
+            className="block mt-2 text-center bg-copper text-white font-medium px-5 py-3 min-h-[44px] rounded-full hover:bg-copper/90 transition-colors"
             onClick={() => {
               setMenuOpen(false)
               window.dispatchEvent(new Event('open-waitlist'))

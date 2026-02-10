@@ -35,7 +35,7 @@ function FooterColumn({ title, links }: { title: string; links: { label: string;
 
 export default function Footer() {
   return (
-    <footer className="bg-black-forest text-cornsilk py-16 px-6">
+    <footer className="bg-black-forest text-cornsilk py-12 sm:py-16 px-4 sm:px-6">
       <div className="max-w-5xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-12">
           <FooterColumn title="Product" links={productLinks} />

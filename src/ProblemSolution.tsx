@@ -1,6 +1,6 @@
 function ProblemSolution() {
   return (
-    <section className="bg-cornsilk py-20 px-4">
+    <section className="bg-cornsilk py-14 sm:py-20 px-4">
       <div className="max-w-3xl mx-auto text-center">
         <h2 className="text-3xl md:text-4xl font-bold text-black-forest leading-tight">
           Practicing alone can feel pointless...

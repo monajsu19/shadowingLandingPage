@@ -1,6 +1,6 @@
 function Founder() {
   return (
-    <section className="bg-cornsilk py-20 px-4">
+    <section className="bg-cornsilk py-14 sm:py-20 px-4">
       <div className="max-w-3xl mx-auto text-center">
         {/* Avatar placeholder */}
         <div className="mx-auto w-24 h-24 rounded-full bg-light-caramel/30 border-2 border-light-caramel/50 flex items-center justify-center mb-6">

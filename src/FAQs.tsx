@@ -41,7 +41,7 @@ function FAQs() {
   }
 
   return (
-    <section id="faqs" className="bg-cornsilk py-20 px-4">
+    <section id="faqs" className="bg-cornsilk py-14 sm:py-20 px-4">
       <div className="max-w-3xl mx-auto">
         <h2 className="text-3xl md:text-4xl font-bold text-black-forest text-center mb-12">
           FAQs
@@ -58,7 +58,7 @@ function FAQs() {
               >
                 <button
                   onClick={() => toggle(index)}
-                  className="w-full flex items-center justify-between px-6 py-5 text-left cursor-pointer bg-cornsilk hover:bg-light-caramel/10 transition-colors"
+                  className="w-full flex items-center justify-between px-4 sm:px-6 py-4 sm:py-5 min-h-[44px] text-left cursor-pointer bg-cornsilk hover:bg-light-caramel/10 transition-colors"
                 >
                   <span className="text-lg font-semibold text-black-forest pr-4">
                     {faq.question}
@@ -86,7 +86,7 @@ function FAQs() {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="px-6 pb-5 text-olive-leaf leading-relaxed">
+                    <p className="px-4 sm:px-6 pb-4 sm:pb-5 text-olive-leaf leading-relaxed">
                       {faq.answer}
                     </p>
                   </div>

@@ -8,7 +8,7 @@ import Footer from './Footer'
 
 function App() {
   return (
-    <div className="min-h-screen bg-cornsilk font-sans text-black-forest">
+    <div className="min-h-screen bg-cornsilk font-sans text-black-forest overflow-x-hidden">
       <Navbar />
       <main className="pt-16">
         <Hero />
