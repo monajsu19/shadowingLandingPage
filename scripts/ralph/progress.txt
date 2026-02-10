@@ -5,6 +5,9 @@
 - Inter font loaded from Google Fonts in index.html, set as `--font-sans` in @theme
 - Smooth scroll set globally via `html { scroll-behavior: smooth }` in index.css
 - Use `npm create vite@5` for compatibility with Node v20.11.x (vite@latest requires Node 20.19+)
+- Fixed navbar uses `fixed top-0 left-0 right-0 z-50` — add `pt-16` to main content to offset
+- Components are in `src/` as individual .tsx files (e.g., `src/Navbar.tsx`)
+- Navbar CTA links to `#waitlist` — hero email capture (US-004) should use this as its anchor id
 
 # Ralph Progress Log
 Started: Mon Feb  9 20:38:21 EST 2026
@@ -24,4 +27,33 @@ Started: Mon Feb  9 20:38:21 EST 2026
   - `@tailwindcss/vite` plugin replaces the old PostCSS config approach
   - `npm create vite@latest` requires Node 20.19+ — use `npm create vite@5` on Node v20.11
   - Custom colors are used as `bg-cornsilk`, `text-black-forest`, etc. in Tailwind classes
+---
+
+## 2026-02-09 - US-002
+- Created Navbar component with sticky (fixed) positioning and Cornsilk background
+- Brand name 'shadowingWebApp' on the left, nav links ('Features', 'How it Works', 'FAQ') on the right
+- Links use anchor hrefs (#features, #how-it-works, #faq) with smooth scroll (already set in index.css)
+- Responsive hamburger menu: on mobile (< md/768px) links collapse behind a 3-line toggle button
+- Hamburger animates to X on open, mobile menu closes on link click
+- Integrated Navbar into App.tsx with pt-16 on main content to offset the fixed navbar
+- Typecheck (tsc --noEmit) and build (vite build) pass
+- Files changed: src/Navbar.tsx (new), src/App.tsx
+- **Learnings for future iterations:**
+  - Use `fixed top-0 left-0 right-0 z-50` for sticky navbar, and `pt-16` on content below to offset
+  - Tailwind's `md:hidden` / `hidden md:flex` pattern works well for responsive hamburger menus
+  - Keep nav links data in an array for DRY rendering of desktop and mobile menus
+---
+
+## 2026-02-09 - US-002 (revision)
+- Updated Navbar to match PRD: links changed to 'Features' (#features) and 'FAQs' (#faqs)
+- Added 'Join Waitlist' CTA button on the right side with Copper background, white text, rounded-full
+- CTA links to #waitlist anchor (will connect to hero email capture in US-004)
+- Mobile hamburger menu updated to include both nav links and CTA button
+- CTA in mobile menu is styled as a centered button with mt-2
+- Typecheck (tsc --noEmit) and build (vite build) pass
+- Files changed: src/Navbar.tsx
+- **Learnings for future iterations:**
+  - Keep CTA separate from navLinks array for distinct styling (button vs text link)
+  - `rounded-full` gives pill-shaped buttons which works well for CTAs
+  - Mobile CTA should use `block text-center` to fill width and look tappable
 ---
