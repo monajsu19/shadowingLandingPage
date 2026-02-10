@@ -1,6 +1,7 @@
 import Navbar from './Navbar'
 import Hero from './Hero'
 import ProblemSolution from './ProblemSolution'
+import Features from './Features'
 
 function App() {
   return (
@@ -9,6 +10,7 @@ function App() {
       <main className="pt-16">
         <Hero />
         <ProblemSolution />
+        <Features />
       </main>
     </div>
   )
