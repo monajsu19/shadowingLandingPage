@@ -1,3 +1,27 @@
+## Codebase Patterns
+- Tailwind v4 uses `@theme` directive in CSS for custom colors (no tailwind.config.js)
+- Tailwind v4 Vite plugin: `@tailwindcss/vite` replaces PostCSS setup
+- Custom colors: olive-leaf, black-forest, cornsilk, light-caramel, copper (Olive Garden Feast palette)
+- Inter font loaded from Google Fonts in index.html, set as `--font-sans` in @theme
+- Smooth scroll set globally via `html { scroll-behavior: smooth }` in index.css
+- Use `npm create vite@5` for compatibility with Node v20.11.x (vite@latest requires Node 20.19+)
+
 # Ralph Progress Log
 Started: Mon Feb  9 20:38:21 EST 2026
+---
+
+## 2026-02-09 - US-001
+- Initialized React + Vite + TypeScript project scaffolding
+- Installed and configured Tailwind CSS v4 with @tailwindcss/vite plugin
+- Defined Olive Garden Feast color palette as custom theme colors in index.css
+- Imported Inter font from Google Fonts
+- Created clean App.tsx with "Hello World" on Cornsilk background
+- Typecheck (tsc --noEmit) and build (vite build) pass
+- Files changed: vite.config.ts, index.html, src/index.css, src/App.tsx, src/main.tsx, package.json
+- Removed unused: src/App.css, src/assets/react.svg
+- **Learnings for future iterations:**
+  - Tailwind v4 does NOT use tailwind.config.js — use `@theme` directive in CSS instead
+  - `@tailwindcss/vite` plugin replaces the old PostCSS config approach
+  - `npm create vite@latest` requires Node 20.19+ — use `npm create vite@5` on Node v20.11
+  - Custom colors are used as `bg-cornsilk`, `text-black-forest`, etc. in Tailwind classes
 ---

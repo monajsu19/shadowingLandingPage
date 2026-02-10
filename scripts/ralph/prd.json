@@ -16,7 +16,7 @@
         "Typecheck passes (tsc --noEmit)"
       ],
       "priority": 1,
-      "passes": false,
+      "passes": true,
       "notes": "This must be completed first — all other stories depend on this scaffolding."
     },
     {
