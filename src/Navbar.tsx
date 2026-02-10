@@ -27,6 +27,7 @@ function Navbar() {
           <a
             href="#waitlist"
             className="bg-copper text-white font-medium px-5 py-2 rounded-full hover:bg-copper/90 transition-colors"
+            onClick={() => window.dispatchEvent(new Event('open-waitlist'))}
           >
             Join Waitlist
           </a>
@@ -67,7 +68,10 @@ function Navbar() {
           <a
             href="#waitlist"
             className="block mt-2 text-center bg-copper text-white font-medium px-5 py-2 rounded-full hover:bg-copper/90 transition-colors"
-            onClick={() => setMenuOpen(false)}
+            onClick={() => {
+              setMenuOpen(false)
+              window.dispatchEvent(new Event('open-waitlist'))
+            }}
           >
             Join Waitlist
           </a>

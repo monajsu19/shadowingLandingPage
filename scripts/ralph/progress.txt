@@ -7,8 +7,9 @@
 - Use `npm create vite@5` for compatibility with Node v20.11.x (vite@latest requires Node 20.19+)
 - Fixed navbar uses `fixed top-0 left-0 right-0 z-50` — add `pt-16` to main content to offset
 - Components are in `src/` as individual .tsx files (e.g., `src/Navbar.tsx`)
-- Navbar CTA links to `#waitlist` — hero email capture (US-004) should use this as its anchor id
-- Hero CTA area has `id="waitlist"` — US-004 should keep this anchor when adding email capture
+- Navbar CTA dispatches `window.dispatchEvent(new Event('open-waitlist'))` to trigger Hero email form
+- Hero listens for `open-waitlist` custom event via useEffect to reveal email input
+- Email waitlist stored in localStorage under key `waitlist_emails` as JSON array
 - Responsive hero headline pattern: `text-4xl md:text-5xl lg:text-6xl font-bold leading-tight`
 
 # Ralph Progress Log
@@ -76,4 +77,24 @@ Started: Mon Feb  9 20:38:21 EST 2026
   - Use responsive text sizing: `text-4xl md:text-5xl lg:text-6xl` for hero headlines
   - `leading-tight` on large headings prevents excessive line height
   - `underline underline-offset-4` gives a clean subtle link style for secondary CTAs
+---
+
+## 2026-02-09 - US-004
+- Converted Hero CTA button to toggle an inline email input form on click
+- Email input with placeholder 'you@example.com' + Submit button displayed inline (flex row)
+- Basic email validation via regex `/^[^\s@]+@[^\s@]+\.[^\s@]+$/` with inline error message in red
+- On valid submission, email appended to localStorage JSON array under key `waitlist_emails`
+- Success state shows "You're on the list!" message in Olive Leaf color
+- "Become an early supporter" secondary link also triggers the form reveal
+- Navbar "Join Waitlist" CTA (desktop + mobile) dispatches `open-waitlist` custom event
+- Hero listens for `open-waitlist` event via useEffect to reveal the email form
+- Smooth scroll via `href="#waitlist"` still works for scrolling to the section
+- `id="waitlist"` preserved on the CTA container div
+- Typecheck (tsc --noEmit) and build (vite build) pass
+- Files changed: src/Hero.tsx, src/Navbar.tsx
+- **Learnings for future iterations:**
+  - Custom events (`window.dispatchEvent(new Event('name'))`) are a clean way to communicate between sibling components without shared state/context
+  - `useEffect` cleanup with `removeEventListener` is important to avoid memory leaks with custom events
+  - Three-state UI pattern (button → form → success) works well for progressive disclosure CTAs
+  - `cursor-pointer` class needed on `<button>` elements for consistent cursor styling with Tailwind
 ---
