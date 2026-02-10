@@ -98,3 +98,19 @@ Started: Mon Feb  9 20:38:21 EST 2026
   - Three-state UI pattern (button → form → success) works well for progressive disclosure CTAs
   - `cursor-pointer` class needed on `<button>` elements for consistent cursor styling with Tailwind
 ---
+
+## 2026-02-09 - US-005
+- Created ProblemSolution component between Hero and upcoming Features section
+- Empathetic headline "Practicing alone can feel pointless..." in Black Forest (#283618)
+- Follow-up line "But it doesn't have to be." in Copper (#bc6c25)
+- Brief explanation of shadowingWebApp's value in Olive Leaf (#606c38)
+- Decorative SVG arrow pointing down in Light Caramel to transition to features section
+- Centered layout with max-w-3xl, generous vertical padding (py-20)
+- Background Cornsilk (#fefae0)
+- Typecheck (tsc --noEmit) and build (vite build) pass
+- Files changed: src/ProblemSolution.tsx (new), src/App.tsx
+- **Learnings for future iterations:**
+  - Simple SVG inline elements work well for decorative dividers — no need for external assets
+  - `currentColor` in SVG stroke/fill lets it inherit Tailwind text color classes
+  - Sections between Hero and Features should use slightly less padding (py-20 vs py-24) for visual hierarchy
+---
